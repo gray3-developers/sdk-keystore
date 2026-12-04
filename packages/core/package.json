@@ -1,0 +1,60 @@
+{
+  "name": "@gray3/core",
+  "version": "0.1.1",
+  "private": false,
+  "packageManager": "pnpm@11.17.0",
+  "type": "module",
+  "description": "Gray chain catalog, capabilities, pathSlots, credits meters, and GrayError. Single source of truth for chain ids.",
+  "license": "MIT",
+  "author": "Gray3",
+  "homepage": "https://docs.gray3.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gray3-developers/sdk-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gray3-developers/sdk-core/issues"
+  },
+  "keywords": [
+    "gray",
+    "gray3",
+    "blockchain",
+    "multichain",
+    "chains",
+    "wallet"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && node -e \"require('fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --test \"dist-test/**/*.test.js\" && node scripts/check-catalog.mjs",
+    "clean": "rm -rf dist dist-test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

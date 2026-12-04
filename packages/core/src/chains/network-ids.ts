@@ -1,0 +1,156 @@
+import type { GrayChainId } from "./resolve.js";
+
+/**
+ * Native numeric chain ids (EIP-155 for EVM; TRON's own chain id).
+ * Static catalog metadata — chains without a numeric id are simply absent.
+ */
+export const NUMERIC_CHAIN_IDS: Partial<Record<GrayChainId, number>> = {
+  abstract: 2741,
+  adi: 36900,
+  anime: 69000,
+  apechain: 33139,
+  arbitrum: 42161,
+  "arbitrum-nova": 42170,
+  arc: 5042,
+  astar: 592,
+  aurora: 1313161554,
+  avalanche: 43114,
+  base: 8453,
+  berachain: 80094,
+  bitlayer: 200901,
+  blast: 81457,
+  bnb: 56,
+  bob: 60808,
+  boba: 288,
+  celo: 42220,
+  citrea: 4114,
+  core: 1116,
+  cronos: 25,
+  crossfi: 4158,
+  edge: 3343,
+  ethereum: 1,
+  ethereumpow: 10001,
+  flare: 14,
+  fantom: 250,
+  flow: 747,
+  fraxtal: 252,
+  galactica: 613419,
+  gensyn: 685689,
+  gnosis: 100,
+  gravity: 1625,
+  humanity: 6985385,
+  hyperevm: 999,
+  "immutable-zkevm": 13371,
+  ink: 57073,
+  kaia: 8217,
+  kava: 2222,
+  lens: 232,
+  linea: 59144,
+  manta: 169,
+  mantle: 5000,
+  megaeth: 4326,
+  merlin: 4200,
+  metis: 1088,
+  mode: 34443,
+  monad: 143,
+  moonbeam: 1284,
+  mythos: 42018,
+  opbnb: 204,
+  optimism: 10,
+  plasma: 9745,
+  polygon: 137,
+  pulsechain: 369,
+  rise: 4153,
+  robinhood: 4663,
+  ronin: 2020,
+  rootstock: 30,
+  scroll: 534352,
+  sei: 1329,
+  settlus: 5371,
+  shape: 360,
+  shibarium: 109,
+  soneium: 1868,
+  sonic: 146,
+  stable: 988,
+  story: 1514,
+  superseed: 5330,
+  taiko: 167000,
+  tempo: 4217,
+  unichain: 130,
+  worldchain: 480,
+  worldmobile: 869,
+  xdc: 50,
+  xlayer: 196,
+  zetachain: 7000,
+  zksync: 324,
+  zora: 7777777,
+  tron: 728126428,
+
+  "ethereum-sepolia": 11155111,
+  "base-sepolia": 84532,
+  "polygon-amoy": 80002,
+  "arbitrum-sepolia": 421614,
+  "optimism-sepolia": 11155420,
+  "avalanche-fuji": 43113,
+  "bnb-testnet": 97,
+  "linea-sepolia": 59141,
+  "scroll-sepolia": 534351,
+  "zksync-sepolia": 300,
+  "blast-sepolia": 168587773,
+  "mantle-sepolia": 5003,
+  "gnosis-chiado": 10200,
+  "celo-sepolia": 11142220,
+  "sonic-testnet": 14601,
+  "sei-testnet": 1328,
+  "monad-testnet": 10143,
+  "hyperevm-testnet": 998,
+  "berachain-bepolia": 80069,
+  "opbnb-testnet": 5611,
+  "worldchain-sepolia": 4801,
+  "unichain-sepolia": 1301,
+  "ink-sepolia": 763373,
+  "zora-sepolia": 999999999,
+  "mode-sepolia": 919,
+  "ronin-saigon": 2021,
+  "boba-sepolia": 28882,
+  "rootstock-testnet": 31,
+  "apechain-curtis": 33111,
+  "abstract-testnet": 11124,
+  "shape-sepolia": 11011,
+  "soneium-minato": 1946,
+  "xlayer-testnet": 1952,
+  "zetachain-testnet": 7001,
+  "superseed-sepolia": 53302,
+  "cronos-testnet": 338,
+  "bob-sepolia": 808813,
+  "lens-sepolia": 37111,
+  "tron-nile": 3448148188,
+};
+
+/** CAIP-2 references for well-known non-EVM networks. */
+const NON_EVM_CAIP2: Partial<Record<GrayChainId, string>> = {
+  solana: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+  "solana-devnet": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+  bitcoin: "bip122:000000000019d6689c085ae165831e93",
+  bitcoincash: "bip122:000000000000000000651ef99cb9fcbe",
+  cosmos: "cosmos:cosmoshub-4",
+};
+
+export type ChainNetworkId = {
+  /** Native numeric chain id, when the network has one. */
+  chainId?: number;
+  /** CAIP-2 network id (`eip155:1`, `solana:…`), when known. */
+  caip2?: string;
+};
+
+export function getChainNetworkId(id: string, family?: string): ChainNetworkId {
+  const numeric = NUMERIC_CHAIN_IDS[id as GrayChainId];
+  if (numeric !== undefined) {
+    return {
+      chainId: numeric,
+      ...(family === "evm" ? { caip2: `eip155:${numeric}` } : {}),
+    };
+  }
+  const caip2 = NON_EVM_CAIP2[id as GrayChainId];
+  return caip2 ? { caip2 } : {};
+}

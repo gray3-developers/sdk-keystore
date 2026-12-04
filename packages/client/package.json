@@ -1,0 +1,109 @@
+{
+  "name": "@gray3/client",
+  "version": "0.1.1",
+  "private": false,
+  "packageManager": "pnpm@11.17.0",
+  "type": "module",
+  "description": "Non-custodial multichain wallet SDK \u2014 BIP-39 HD wallets, key import, address derivation and local signing. Keys never leave the device.",
+  "license": "MIT",
+  "author": "Gray3",
+  "homepage": "https://docs.gray3.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gray3-developers/sdk-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gray3-developers/sdk-client/issues"
+  },
+  "keywords": [
+    "gray",
+    "gray3",
+    "blockchain",
+    "multichain",
+    "wallet",
+    "non-custodial",
+    "bip39",
+    "hd-wallet",
+    "signing"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/index.browser.js",
+    "./dist/index.native.js"
+  ],
+  "main": "./dist/index.js",
+  "react-native": "./dist/index.native.js",
+  "browser": "./dist/index.browser.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.native.js",
+      "browser": "./dist/index.browser.js",
+      "worker": "./dist/index.browser.js",
+      "node": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && node -e \"require('fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --import ./dist-test/test-setup.test.js --test \"dist-test/**/*.test.js\"",
+    "clean": "rm -rf dist dist-test"
+  },
+  "dependencies": {
+    "@cosmjs/encoding": "0.33.1",
+    "@gray3/core": "workspace:*",
+    "@noble/curves": "^1.8.1",
+    "@noble/hashes": "^1.7.1",
+    "@polkadot/keyring": "14.0.3",
+    "@polkadot/types": "17.0.1",
+    "@polkadot/util": "14.0.3",
+    "@polkadot/util-crypto": "14.0.3",
+    "@polkadot/wasm-crypto": "7.5.4",
+    "@scure/base": "^1.2.4",
+    "@scure/bip32": "^1.6.2",
+    "@scure/bip39": "^1.5.4",
+    "@scure/btc-signer": "^2.4.1",
+    "@solana/web3.js": "1.98.4",
+    "@stacks/transactions": "^7.0.6",
+    "@stellar/stellar-sdk": "17.1.0",
+    "@ton/core": "0.63.1",
+    "@ton/crypto": "3.3.0",
+    "@ton/ton": "16.3.0",
+    "@vechain/sdk-core": "2.1.0",
+    "c32check": "^2.0.0",
+    "cosmjs-types": "0.9.0",
+    "ethers": "^6.13.5",
+    "iso-filecoin": "^7.4.7",
+    "kaspa-wasm32-sdk": "0.15.2",
+    "monero-ts": "^0.11.16",
+    "xrpl": "^4.4.0"
+  },
+  "devDependencies": {
+    "@cosmjs/amino": "0.33.1",
+    "@cosmjs/crypto": "0.33.1",
+    "@cosmjs/proto-signing": "0.33.1",
+    "@emurgo/cardano-serialization-lib-nodejs": "^17.0.0",
+    "@hashgraph/sdk": "2.81.0",
+    "@types/node": "^22.13.10",
+    "ripple-address-codec": "^5.0.0",
+    "ripple-keypairs": "^2.0.0",
+    "typescript": "^5.8.2"
+  }
+}

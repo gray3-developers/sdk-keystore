@@ -1,0 +1,117 @@
+{
+  "name": "@gray3/keystore",
+  "version": "0.1.1",
+  "private": false,
+  "packageManager": "pnpm@11.17.0",
+  "type": "module",
+  "description": "Encrypted wallet storage for @gray3/client \u2014 scrypt + XChaCha20-Poly1305 envelopes over KV or SQLite (Node, Expo, Web).",
+  "license": "MIT",
+  "author": "Gray3",
+  "homepage": "https://docs.gray3.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gray3-developers/sdk-keystore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gray3-developers/sdk-keystore/issues"
+  },
+  "keywords": [
+    "gray",
+    "gray3",
+    "blockchain",
+    "multichain",
+    "wallet",
+    "keystore",
+    "encryption",
+    "sqlite"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/index.browser.js",
+    "./dist/index.native.js"
+  ],
+  "main": "./dist/index.js",
+  "react-native": "./dist/index.native.js",
+  "browser": "./dist/index.browser.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.native.js",
+      "browser": "./dist/index.browser.js",
+      "worker": "./dist/index.browser.js",
+      "node": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js",
+      "default": "./dist/node.js"
+    },
+    "./expo": {
+      "types": "./dist/expo.d.ts",
+      "import": "./dist/expo.js",
+      "default": "./dist/expo.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js",
+      "default": "./dist/web.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && node -e \"require('fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --import ./dist-test/test-setup.test.js --test \"dist-test/**/*.test.js\"",
+    "clean": "rm -rf dist dist-test"
+  },
+  "dependencies": {
+    "@gray3/core": "workspace:*",
+    "@noble/ciphers": "^1.2.1",
+    "@noble/hashes": "^1.7.1"
+  },
+  "peerDependencies": {
+    "@gray3/client": "workspace:^",
+    "better-sqlite3": ">=11",
+    "expo-sqlite": ">=14",
+    "sql.js": ">=1.10"
+  },
+  "peerDependenciesMeta": {
+    "@gray3/client": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "expo-sqlite": {
+      "optional": true
+    },
+    "sql.js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@gray3/client": "workspace:*",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.13.10",
+    "@types/sql.js": "^1.4.9",
+    "better-sqlite3": "^11.10.0",
+    "sql.js": "^1.14.2",
+    "typescript": "^5.8.2"
+  }
+}
